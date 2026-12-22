@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import SiteFooter from './components/SiteFooter';
 import Home from './pages/Home';
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/colophon" element={<Colophon />} />
       </Routes>
       <SiteFooter />
+      <Analytics />
     </>
   );
 }

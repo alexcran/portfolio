@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { track } from '@vercel/analytics';
 import styles from './Resume.module.css';
 
 export default function Resume() {
@@ -13,6 +14,7 @@ export default function Resume() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.downloadBtn}
+            onClick={() => track('Resume PDF opened')}
           >
             View PDF
           </a>
