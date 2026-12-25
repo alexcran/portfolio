@@ -22,6 +22,12 @@
 
 .homeName {
   opacity: 0;
+  /* Matches the name's place in the hero until PersistentName.jsx measures it */
+  transform: translate3d(
+    calc(max(0px, (100vw - var(--max-width)) / 2) + var(--gutter)),
+    calc(20vh + 0.95 * var(--persistent-font-size)),
+    0
+  );
   animation: fadeUpName 0.85s cubic-bezier(0.25, 1, 0.5, 1) both;
   animation-delay: 0.1s;
 }

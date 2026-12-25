@@ -11,8 +11,11 @@ export default function About() {
         <div className={styles.grid}>
           <div className={styles.left}>
             <img
-              src="/Alex.JPG"
+              src="/alex-cranstoun.jpg"
               alt="Alex Cranstoun"
+              width="1200"
+              height="1800"
+              loading="lazy"
               className={`${styles.photo} reveal`}
             />
           </div>

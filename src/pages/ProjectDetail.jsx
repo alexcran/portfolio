@@ -1,6 +1,7 @@
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { getProject, getAdjacentProjects } from '../lib/projects';
+import NotFound from './NotFound';
 import styles from './ProjectDetail.module.css';
 
 function getDisplayType(project) {
@@ -12,7 +13,7 @@ export default function ProjectDetail() {
   const { id } = useParams();
   const project = getProject(id);
 
-  if (!project) return <Navigate to="/" replace />;
+  if (!project) return <NotFound />;
 
   const { prev, next } = getAdjacentProjects(id);
   const { title, category, tags = [], pullQuote, heroImage, body } = project;
@@ -63,7 +64,12 @@ export default function ProjectDetail() {
           <ReactMarkdown
             components={{
               h2: ({ children }) => <h2 className={styles.subhead}>{children}</h2>,
-              p: ({ children }) => <p className={styles.prose}>{children}</p>,
+              // A <figure> can't sit inside a <p>: browsers split them apart, which
+              // breaks hydration of the prerendered page.
+              p: ({ node, children }) => {
+                const Tag = node.children.some((child) => child.tagName === 'img') ? 'div' : 'p';
+                return <Tag className={styles.prose}>{children}</Tag>;
+              },
               img: ({ src, alt }) => {
                 const isFullWidth = /full[-\s]?width|fullbleed|wide/i.test(`${src ?? ''} ${alt ?? ''}`);
                 const isPair = /\bpair\b/i.test(alt ?? '');

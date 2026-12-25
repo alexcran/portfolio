@@ -1,10 +1,10 @@
-import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useIsomorphicLayoutEffect } from '../hooks/useIsomorphicLayoutEffect';
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0);
       return;

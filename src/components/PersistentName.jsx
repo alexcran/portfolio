@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useIsomorphicLayoutEffect } from '../hooks/useIsomorphicLayoutEffect';
 import styles from './PersistentName.module.css';
 
 const PERSISTENT_SIZE = 18;
@@ -14,7 +15,7 @@ export default function PersistentName() {
   const location = useLocation();
   const isHome = location.pathname === '/';
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const link = linkRef.current;
     if (!link) return undefined;
 

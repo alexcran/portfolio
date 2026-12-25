@@ -4,7 +4,9 @@ export default function Hero() {
   return (
     <section className={styles.hero} aria-label="Hero">
       <div className={styles.content}>
-        <div className={styles.greeting}>Hi, I'm</div>
+        <h1 className={styles.greeting}>
+          Hi, I'm <span className="visually-hidden">Alex Cranstoun</span>
+        </h1>
         <div
           className={styles.headline}
           data-hero-name-anchor
@@ -15,7 +17,7 @@ export default function Hero() {
         </div>
 
         <p className={styles.subhead}>
-          I'm a designer, photographer, writer, and general communicator from the PNW living in Maryland,
+          I'm a designer, photographer, writer, and general communicator from the PNW living in Seattle,
           working as the internal communications leader for{' '}
           <a href="https://www.maolamilk.com" target="_blank" rel="noopener noreferrer" className={styles.employerLink} data-tooltip="It's pronounced May-oh-lah">Maola Local Dairies</a>,
           a farmer-owned dairy cooperative.

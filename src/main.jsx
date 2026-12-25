@@ -5,7 +5,8 @@ import App from './App';
 import ScrollToTop from './components/ScrollToTop';
 import './styles/globals.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const app = (
   <React.StrictMode>
     <BrowserRouter>
       <ScrollToTop />
@@ -13,3 +14,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>
 );
+
+// Production pages arrive prerendered; the dev server sends an empty root.
+if (root.firstElementChild) {
+  ReactDOM.hydrateRoot(root, app);
+} else {
+  ReactDOM.createRoot(root).render(app);
+}
